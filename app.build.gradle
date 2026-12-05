@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.atanu.peesimulation'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.atanu.peesimulation'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signs the release with the debug key so the APK installs right away.
+            // For Play Store, create your own key: Build > Generate Signed Bundle / APK.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

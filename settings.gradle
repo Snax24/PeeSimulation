@@ -1,0 +1,35 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'PeeSimulation'
+
+// The project files are uploaded to GitHub in one flat folder.
+// Copy each one to where the Android build expects it (app/src/main/...).
+def place = { String from, String to ->
+    def src = new File(settingsDir, from)
+    if (src.exists()) {
+        def dst = new File(settingsDir, to)
+        dst.parentFile.mkdirs()
+        dst.bytes = src.bytes
+    }
+}
+place('app.build.gradle', 'app/build.gradle')
+place('AndroidManifest.xml', 'app/src/main/AndroidManifest.xml')
+place('MainActivity.java', 'app/src/main/java/com/atanu/peesimulation/MainActivity.java')
+place('strings.xml', 'app/src/main/res/values/strings.xml')
+place('styles.xml', 'app/src/main/res/values/styles.xml')
+['index.html', 'core.js', 'game.js', 'head.png'].each { place(it, "app/src/main/assets/www/" + it) }
+['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'].each { place("ic_launcher_" + it + ".png", "app/src/main/res/mipmap-" + it + "/ic_launcher.png") }
+
+include ':app'
